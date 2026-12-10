@@ -1,0 +1,2 @@
+import 'dotenv/config';import bcrypt from 'bcryptjs';import {initDb,run,get} from './db.js';
+await initDb();const existing=await get('SELECT id FROM users WHERE medical_id=?',['KMC-123456']);if(!existing){const hash=await bcrypt.hash('Doctor@123',10);await run('INSERT INTO users(role,full_name,email,medical_id,password_hash) VALUES(?,?,?,?,?)',['doctor','Dr. Meera Nair','doctor@citycare.demo','KMC-123456',hash]);console.log('Demo doctor created.');}else console.log('Demo doctor already exists.');

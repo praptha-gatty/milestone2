@@ -1,0 +1,35 @@
+MEDIVAULT 360 — MILESTONE 2 READY PACKAGE
+
+IMPORTANT: Extract this ZIP into a NEW folder named MediVault360_Milestone2_Ready. Open that exact folder in VS Code. Do not run the older extracted folder.
+
+REQUIREMENTS
+- Node.js 18 or newer
+- Internet connection for the first npm install
+
+BACKEND — VS CODE TERMINAL 1 (PowerShell)
+  cd backend
+  npm install
+  if (!(Test-Path .env)) { Copy-Item .env.example .env }
+  npm run seed
+  npm run dev
+
+FRONTEND — VS CODE TERMINAL 2 (PowerShell)
+  cd frontend
+  npm install
+  npm run dev
+
+Open http://localhost:5173/
+Keep BOTH terminals running.
+
+DOCTOR DEMO LOGIN
+  Medical ID: KMC-123456
+  Password: Doctor@123
+
+PATIENT DEMO
+  Register with sample details. The demo OTP is 123456.
+
+AI SUMMARY (OPTIONAL)
+Add your Gemini API key to backend/.env as GEMINI_API_KEY=... and restart the backend. The rest of the app works without the AI key. Never commit .env or real medical records.
+
+If a React rendering problem occurs, this package displays a visible error screen instead of leaving a blank page.
+See README.md for the full workflow, security notes and milestone 2 feature mapping.

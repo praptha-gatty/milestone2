@@ -1,0 +1,3 @@
+import jwt from 'jsonwebtoken';
+export function auth(requiredRole=null){return (req,res,next)=>{try{const h=req.headers.authorization||'';const token=h.startsWith('Bearer ')?h.slice(7):null;if(!token)return res.status(401).json({message:'Please sign in.'});const payload=jwt.verify(token,process.env.JWT_SECRET||'local-demo-secret');if(requiredRole&&payload.role!==requiredRole)return res.status(403).json({message:'You are not authorised for this action.'});req.user=payload;next();}catch{return res.status(401).json({message:'Session expired. Please sign in again.'});}}}
+export const makeToken=(user)=>jwt.sign({id:user.id,role:user.role,name:user.full_name},process.env.JWT_SECRET||'local-demo-secret',{expiresIn:'8h'});
