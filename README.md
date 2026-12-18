@@ -24,6 +24,9 @@ Backend: http://localhost:5000
 For macOS/Linux:
 ```bash
 cp -n .env.example .env
+For macOS/Linux:
+```bash
+cp -n .env.example .env
 
 ### 2. Frontend
 ```bash
