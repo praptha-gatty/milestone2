@@ -21,12 +21,7 @@ npm run dev
 ```
 PowerShell creates `.env` only if it does not already exist, so existing secrets are not overwritten.
 Backend: http://localhost:5000
-For macOS/Linux:
-```bash
-cp -n .env.example .env
-For macOS/Linux:
-```bash
-cp -n .env.example .env
+
 
 ### 2. Frontend
 ```bash
